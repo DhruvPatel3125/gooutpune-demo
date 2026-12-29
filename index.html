@@ -217,6 +217,15 @@ footer b span{color:var(--amber);font-style:italic}
 nav .logo{color:#0A1F44!important}
 nav .navlinks a{color:#0A1F44!important}
 nav{background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
+
+/* nav + lightbox buttons fix */
+nav,nav.scrolled{background:rgba(255,255,255,.95)!important;backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(10,31,68,.1),0 10px 30px rgba(10,31,68,.08)}
+nav .logo,nav .navlinks a{color:#0A1F44!important}
+.lb .x{width:56px;height:56px;font-size:28px;background:#C9A227;color:#0A1F44;border:0;font-weight:700}
+.lb .navbtn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:#C9A227;color:#0A1F44;font-size:30px;font-weight:700;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.lb .navbtn:hover{background:#E3C565}
+.lb .prev{left:22px}.lb .next{right:22px}
+@media(max-width:640px){.lb .navbtn{width:48px;height:48px;font-size:24px}.lb .prev{left:10px}.lb .next{right:10px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ishtdev","alternateName":"Go Out Pune","jobTitle":"Food Blogger & Content Creator","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://www.instagram.com/gooutpune/"]}
@@ -344,7 +353,7 @@ nav{background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
 </div></footer>
 <a class="float-dm" href="https://www.instagram.com/gooutpune/" target="_blank" rel="noopener">DM for Collab</a>
 
-<div class="lb" id="lb"><button class="x" aria-label="Close">&times;</button><div id="lbBody"></div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Close">&times;</button><button class="navbtn prev" aria-label="Previous">&#8249;</button><div id="lbBody"></div><button class="navbtn next" aria-label="Next">&#8250;</button></div>
 <script>
 (function(){
 var lb=document.getElementById('lb'),body=document.getElementById('lbBody');
@@ -352,8 +361,15 @@ function open(html){body.innerHTML=html;lb.classList.add('open');document.body.s
 function close(){lb.classList.remove('open');body.innerHTML='';document.body.style.overflow='';}
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-document.querySelectorAll('.gal img,.serv img').forEach(function(img){img.addEventListener('click',function(){open('<img src="'+img.src+'" alt="">');});});
-document.querySelectorAll('a.reel').forEach(function(a){a.addEventListener('click',function(e){var v=a.getAttribute('data-video');if(v&&a.dataset.ready==='1'){e.preventDefault();open('<video src="'+v+'" controls autoplay playsinline></video>');}});});
+var items=[],idx=0;
+function show(i){idx=(i+items.length)%items.length;var it=items[idx];open(it.type==='video'?'<video src="'+it.src+'" controls autoplay playsinline></video>':'<img src="'+it.src+'" alt="">');}
+lb.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();show(idx-1);});
+lb.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();show(idx+1);});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);});
+var galImgs=[].slice.call(document.querySelectorAll('.gal img,.serv img'));
+galImgs.forEach(function(img,i){img.addEventListener('click',function(){items=galImgs.map(function(g){return{type:'img',src:g.src};});show(i);});});
+var reels=[].slice.call(document.querySelectorAll('a.reel'));
+reels.forEach(function(a,i){a.addEventListener('click',function(e){if(a.dataset.ready==='1'){e.preventDefault();items=reels.map(function(r){return{type:'video',src:r.getAttribute('data-video')};});show(i);}});});
 var nav=document.getElementById('nav');
 addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
