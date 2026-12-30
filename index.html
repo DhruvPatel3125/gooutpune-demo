@@ -174,13 +174,25 @@ footer a:hover{color:var(--orange)}
 @keyframes preFill{to{width:100%}}
 .pre-flame{width:16px;height:16px;border-radius:50% 50% 50% 4px;background:var(--orange);transform:rotate(-45deg);animation:preFlame .7s ease-in-out infinite alternate;box-shadow:0 0 26px rgba(255,90,31,.85)}
 @keyframes preFlame{from{transform:rotate(-45deg) scale(1)}to{transform:rotate(-45deg) scale(1.35)}}
+
+.burger{display:none;background:none;border:0;cursor:pointer;width:46px;height:46px;position:relative;z-index:70}
+.burger i{display:block;width:26px;height:3px;background:#fff;border-radius:3px;margin:5px auto;transition:.3s}
+.burger.open i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.mobile-menu{position:fixed;top:72px;left:0;right:0;z-index:49;background:#111;border-bottom:1px solid var(--line-d);padding:10px 24px 26px;transform:translateY(-115%);transition:transform .35s ease}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu a{display:block;color:#fff;font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:1.05rem;padding:15px 2px;border-bottom:1px solid var(--line-d)}
+.mobile-menu a:last-child{border-bottom:0;color:var(--orange)}
+@media(max-width:860px){.burger{display:block}.navlinks{display:none}}
+@media(min-width:861px){.mobile-menu{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ishtdev","alternateName":"Go Out Pune","jobTitle":"Food Blogger & Content Creator","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://www.instagram.com/gooutpune/"]}
 </script>
 </head>
 <body>
-<div id="preloader"><div class="pre-flame"></div><div class="pre-logo"><span style="animation-delay:0.000s" class="">G</span><span style="animation-delay:0.055s" class="">O</span><span style="animation-delay:0.110s" class="">&nbsp;</span><span style="animation-delay:0.165s" class="o">O</span><span style="animation-delay:0.220s" class="o">U</span><span style="animation-delay:0.275s" class="o">T</span><span style="animation-delay:0.330s" class="">&nbsp;</span><span style="animation-delay:0.385s" class="">P</span><span style="animation-delay:0.440s" class="o">U</span><span style="animation-delay:0.495s" class="">N</span><span style="animation-delay:0.550s" class="">E</span></div><div class="pre-bar"><i></i></div><div class="pre-tag">Pune &bull; Food &bull; Travel</div></div>
+<div id="preloader"><div class="pre-flame"></div><div class="pre-logo"><span style="animation-delay:0.000s" class="">G</span><span style="animation-delay:0.055s" class="">O</span><span style="animation-delay:0.110s" class="">&nbsp;</span><span style="animation-delay:0.165s" class="">O</span><span style="animation-delay:0.220s" class="">U</span><span style="animation-delay:0.275s" class="">T</span><span style="animation-delay:0.330s" class="">&nbsp;</span><span style="animation-delay:0.385s" class="o">P</span><span style="animation-delay:0.440s" class="o">U</span><span style="animation-delay:0.495s" class="o">N</span><span style="animation-delay:0.550s" class="o">E</span></div><div class="pre-bar"><i></i></div><div class="pre-tag">Pune &bull; Food &bull; Travel</div></div>
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#">Go Out <span>Pune</span></a>
@@ -188,7 +200,12 @@ footer a:hover{color:var(--orange)}
     <a href="#brands">Worked With</a><a href="#services">Services</a><a href="#reels">Reels</a><a href="#gallery">Gallery</a><a href="#about">About</a>
     <a class="nav-cta" href="https://www.instagram.com/gooutpune/" target="_blank" rel="noopener">DM for Collab</a>
   </div>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
 </div></nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#brands">Worked With</a><a href="#services">Services</a><a href="#reels">Reels</a><a href="#gallery">Gallery</a><a href="#about">About</a>
+  <a href="https://www.instagram.com/gooutpune/" target="_blank" rel="noopener">DM for Collab</a>
+</div>
 <header class="hero"><div class="wrap"><div class="hero-grid">
   <div>
     <p class="kicker rv in">Ishtdev · Food Blogger — Pune</p>
@@ -299,7 +316,6 @@ footer a:hover{color:var(--orange)}
   <p>Ishtdev — Food Blogger, Pune · Restaurant &amp; Café Promotion · Reels Shoot · Resorts &amp; Villas</p>
   <p><a href="https://www.instagram.com/gooutpune/" target="_blank" rel="noopener">@gooutpune</a> · © 2026 Go Out Pune</p>
 </div></footer>
-<a class="float-dm" href="https://www.instagram.com/gooutpune/" target="_blank" rel="noopener">DM for Collab</a>
 <div class="lb" id="lb"><button class="x" aria-label="Close">&times;</button><button class="navbtn prev" aria-label="Previous">&#8249;</button><div id="lbBody"></div><button class="navbtn next" aria-label="Next">&#8250;</button></div>
 <script>
 (function(){
@@ -326,6 +342,11 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 function hide(){if(done)return;done=true;p.classList.add('done');setTimeout(function(){p.remove()},700)}
 window.addEventListener('load',function(){setTimeout(hide,1450)});
 setTimeout(hide,2600);})();
+</script>
+<script>
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mobileMenu');
+b.addEventListener('click',function(){b.classList.toggle('open');m.classList.toggle('open')});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){b.classList.remove('open');m.classList.remove('open')})});})();
 </script>
 </body>
 </html>
