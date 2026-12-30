@@ -159,12 +159,29 @@ footer a:hover{color:var(--orange)}
 .reel .views{white-space:nowrap!important;padding:5px 12px!important;font-size:.74rem!important}
 .reel .meta{z-index:2}
 @media(max-width:520px){.reel .play{width:50px!important;height:50px!important}}
+
+/* Preloader */
+#preloader{position:fixed;inset:0;z-index:999;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.pre-logo{font-family:var(--head);font-weight:900;font-size:clamp(2rem,7vw,3.6rem);text-transform:uppercase;color:#fff;letter-spacing:.02em;display:flex}
+.pre-logo span{display:inline-block;opacity:0;transform:translateY(26px);animation:preUp .55s cubic-bezier(.2,.9,.3,1.4) forwards}
+.pre-logo .o{color:var(--orange)}
+@keyframes preUp{to{opacity:1;transform:translateY(0)}}
+.pre-tag{color:#B8B8B8;font-size:.82rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;opacity:0;animation:preFade .6s .7s forwards}
+@keyframes preFade{to{opacity:1}}
+.pre-bar{width:min(260px,64vw);height:5px;background:#2C2C2C;border-radius:99px;overflow:hidden}
+.pre-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF5A1F,#FFB01F);border-radius:99px;animation:preFill 1.35s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes preFill{to{width:100%}}
+.pre-flame{width:16px;height:16px;border-radius:50% 50% 50% 4px;background:var(--orange);transform:rotate(-45deg);animation:preFlame .7s ease-in-out infinite alternate;box-shadow:0 0 26px rgba(255,90,31,.85)}
+@keyframes preFlame{from{transform:rotate(-45deg) scale(1)}to{transform:rotate(-45deg) scale(1.35)}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Ishtdev","alternateName":"Go Out Pune","jobTitle":"Food Blogger & Content Creator","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://www.instagram.com/gooutpune/"]}
 </script>
 </head>
 <body>
+<div id="preloader"><div class="pre-flame"></div><div class="pre-logo"><span style="animation-delay:0.000s" class="">G</span><span style="animation-delay:0.055s" class="">O</span><span style="animation-delay:0.110s" class="">&nbsp;</span><span style="animation-delay:0.165s" class="o">O</span><span style="animation-delay:0.220s" class="o">U</span><span style="animation-delay:0.275s" class="o">T</span><span style="animation-delay:0.330s" class="">&nbsp;</span><span style="animation-delay:0.385s" class="">P</span><span style="animation-delay:0.440s" class="o">U</span><span style="animation-delay:0.495s" class="">N</span><span style="animation-delay:0.550s" class="">E</span></div><div class="pre-bar"><i></i></div><div class="pre-tag">Pune &bull; Food &bull; Travel</div></div>
+
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#">Go Out <span>Pune</span></a>
   <div class="navlinks">
@@ -303,6 +320,12 @@ reels.forEach(function(a,i){a.addEventListener('click',function(e){if(a.dataset.
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 })();
+</script>
+<script>
+(function(){var p=document.getElementById('preloader');var done=false;
+function hide(){if(done)return;done=true;p.classList.add('done');setTimeout(function(){p.remove()},700)}
+window.addEventListener('load',function(){setTimeout(hide,1450)});
+setTimeout(hide,2600);})();
 </script>
 </body>
 </html>
